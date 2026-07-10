@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Zeev Turchinsky Architecture & Innovation Leadership Portfolio: Enterprise Architecture, ERP Transformation, Integration & Data Platforms, IT Landscape Rationalization, AI Readiness & Roadmap." />
+  <title>Zeev Turchinsky | Architecture & Innovation Leadership Portfolio</title>
+  <style>
+    :root {
+      --ink: #183f48;
+      --ink-2: #285763;
+      --teal: #164f59;
+      --teal-dark: #0e3f49;
+      --line: #cfd9dc;
+      --soft: #eaf2f4;
+      --soft-2: #f5f8f9;
+      --muted: #5d6f75;
+      --paper: #ffffff;
+      --bg: #eef3f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #21343a;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 24px));
+      margin: 24px auto;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(26, 57, 65, 0.14);
+      border: 1px solid #dfe7e9;
+    }
+
+    .inner {
+      padding: 22px 24px 20px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 18px;
+      color: #324d54;
+      font-size: 12px;
+      letter-spacing: .01em;
+      border-bottom: 1px solid transparent;
+      margin-bottom: 6px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(24px, 3vw, 40px);
+      line-height: 1.05;
+      letter-spacing: .01em;
+      font-weight: 700;
+    }
+
+    .identity {
+      margin-top: 4px;
+      color: #213f47;
+      font-size: clamp(14px, 1.4vw, 18px);
+      font-weight: 700;
+    }
+
+    .disciplines {
+      margin-top: 6px;
+      color: #455f66;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .purpose {
+      margin: 10px 0 12px;
+      font-size: 13px;
+      color: #20383f;
+    }
+
+    .purpose strong {
+      color: var(--ink);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      margin: 10px 0 12px;
+    }
+
+    .metric {
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 10px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .metric:nth-child(4n) {
+      border-right: 0;
+    }
+
+    .metric:nth-child(n + 5) {
+      border-bottom: 0;
+      background: var(--soft);
+    }
+
+    .metric-value {
+      color: var(--ink-2);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #3f555b;
+      font-weight: 600;
+    }
+
+    .section-title {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin: 14px 0 6px;
+    }
+
+    .case {
+      margin: 0 0 14px;
+    }
+
+    .case-title {
+      color: var(--ink-2);
+      font-size: clamp(17px, 1.7vw, 22px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin: 10px 0 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .case-meta {
+      border: 1px solid var(--line);
+      margin-bottom: 0;
+    }
+
+    .case-meta th,
+    .case-meta td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .case-meta th {
+      width: 138px;
+      background: var(--soft-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .case-meta td {
+      color: #263d43;
+      font-size: 13px;
+    }
+
+    .three-col {
+      border: 1px solid var(--line);
+      border-top: 0;
+      table-layout: fixed;
+    }
+
+    .three-col th {
+      background: var(--teal-dark);
+      color: #fff;
+      border: 1px solid var(--teal-dark);
+      padding: 6px 8px;
+      font-size: 12px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .three-col td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .three-col ul,
+    .pattern-table ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .three-col li,
+    .pattern-table li {
+      margin: 0 0 5px;
+    }
+
+    .pattern-table {
+      border: 1px solid var(--line);
+      margin-top: 5px;
+    }
+
+    .pattern-table th {
+      background: var(--teal-dark);
+      color: #fff;
+      border: 1px solid var(--teal-dark);
+      padding: 7px 9px;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .pattern-table td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    .pattern-table td:first-child {
+      width: 36%;
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .contact {
+      margin-top: 13px;
+      padding-top: 8px;
+      border-top: 1px solid transparent;
+      color: #244148;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 12px 24px 18px;
+      color: #5a6e74;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .inner {
+        padding: 18px 14px 14px;
+      }
+
+      .topline {
+        justify-content: flex-start;
+        font-size: 11px;
+      }
+
+      .disciplines {
+        line-height: 1.45;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric:nth-child(4n) {
+        border-right: 1px solid var(--line);
+      }
+
+      .metric:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(n + 5) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .metric:nth-child(n + 7) {
+        border-bottom: 0;
+      }
+
+      .case-meta,
+      .case-meta tbody,
+      .case-meta tr,
+      .case-meta th,
+      .case-meta td,
+      .three-col,
+      .three-col thead,
+      .three-col tbody,
+      .three-col tr,
+      .three-col th,
+      .three-col td,
+      .pattern-table,
+      .pattern-table thead,
+      .pattern-table tbody,
+      .pattern-table tr,
+      .pattern-table th,
+      .pattern-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .case-meta tr {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .case-meta tr:last-child {
+        border-bottom: 0;
+      }
+
+      .case-meta th {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 7px 9px 4px;
+        width: 100%;
+      }
+
+      .case-meta td {
+        border: 0;
+        padding: 6px 9px 9px;
+      }
+
+      .three-col thead {
+        display: none;
+      }
+
+      .three-col tr {
+        border: 1px solid var(--line);
+        border-top: 0;
+      }
+
+      .three-col td {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 9px 10px;
+      }
+
+      .three-col td:last-child {
+        border-bottom: 0;
+      }
+
+      .three-col td::before {
+        content: attr(data-label);
+        display: block;
+        margin: -9px -10px 8px;
+        padding: 6px 10px;
+        background: var(--teal-dark);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .pattern-table thead {
+        display: none;
+      }
+
+      .pattern-table tr {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .pattern-table tr:last-child {
+        border-bottom: 0;
+      }
+
+      .pattern-table td {
+        border: 0;
+      }
+
+      .pattern-table td:first-child {
+        width: 100%;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .footer {
+        padding: 10px 14px 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .metric,
+      .metric:nth-child(2n),
+      .metric:nth-child(4n),
+      .metric:nth-child(n + 7) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .metric:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .inner {
+        padding: 12mm 10mm 6mm;
+      }
+
+      .footer {
+        padding: 4mm 10mm 6mm;
+      }
+
+      .case {
+        break-inside: avoid;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-label="Architecture and Innovation Leadership Portfolio">
+    <div class="inner">
+      <div class="topline">Zeev Turchinsky | Architecture &amp; Innovation Leadership Portfolio</div>
+
+      <header class="masthead">
+        <h1>Architecture &amp; Innovation Leadership Portfolio</h1>
+        <div class="identity">Zeev Turchinsky | Senior Enterprise Architect | Vienna, Austria</div>
+        <div class="disciplines">Enterprise Architecture | ERP Transformation | Integration &amp; Data Platforms | IT Landscape Rationalization | AI Readiness &amp; Roadmap</div>
+        <p class="purpose"><strong>Purpose:</strong> Selected case studies showing business outcomes, decision logic and architecture leadership approach. No internal artefacts or internal designs are included.</p>
+      </header>
+
+      <section class="metrics" aria-label="Portfolio metrics">
+        <div class="metric"><div class="metric-value">30+ yrs</div><div class="metric-label">architecture &amp; technology leadership</div></div>
+        <div class="metric"><div class="metric-value">20+ plants</div><div class="metric-label">landscape mapped</div></div>
+        <div class="metric"><div class="metric-value">22 ERPs</div><div class="metric-label">consolidation context</div></div>
+        <div class="metric"><div class="metric-value">300+ apps</div><div class="metric-label">transparency created</div></div>
+        <div class="metric"><div class="metric-value">€1M+</div><div class="metric-label">annual savings potential</div></div>
+        <div class="metric"><div class="metric-value">100+</div><div class="metric-label">interfaces mapped</div></div>
+        <div class="metric"><div class="metric-value">80+</div><div class="metric-label">data entities</div></div>
+        <div class="metric"><div class="metric-value">30%</div><div class="metric-label">knowledge retrieval uplift</div></div>
+      </section>
+
+      <section aria-labelledby="case-studies">
+        <h2 id="case-studies" class="section-title">Selected Case Studies</h2>
+
+        <article class="case">
+          <h3 class="case-title">Case 1. Enterprise Architecture foundation for a fragmented manufacturing group - enabling €1M+ annual savings potential</h3>
+          <table class="case-meta" aria-label="Case 1 summary">
+            <tbody>
+              <tr><th>Context</th><td>Coveris Group - international manufacturing group with 20+ plants, 22 ERP systems and 300+ applications.</td></tr>
+              <tr><th>Role</th><td>Enterprise Architect | Mar 2025 - Current</td></tr>
+              <tr><th>Summary</th><td>Established Enterprise Architecture as a practical governance and decision-support capability for ERP consolidation, integration strategy, MDM and rationalization.</td></tr>
+              <tr><th>Key results</th><td>20+ plants / 22 ERP systems / 300+ applications made transparent; 3 core governance processes created; ~€1M annual savings potential identified.</td></tr>
+            </tbody>
+          </table>
+          <table class="three-col" aria-label="Case 1 challenge actions impact">
+            <thead><tr><th>Challenge</th><th>My actions</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Challenge"><ul><li>Fragmented post-acquisition IT landscape with limited shared visibility.</li><li>ERP consolidation and application rationalization required fact-based decisions.</li></ul></td>
+                <td data-label="My actions"><ul><li>Built architecture baseline across applications, ERPs, capabilities, integrations and priorities.</li><li>Implemented ABACUS repository and linked Enterprise Architecture with Solution Architecture deliverables.</li><li>Defined D365 FSCM target options, integration strategy, MDM roadmap and process/system mapping.</li></ul></td>
+                <td data-label="Impact"><ul><li>Improved decision traceability and architectural consistency.</li><li>Enabled rationalization decisions and established foundation for ERP transformation, integration modernization and MDM.</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="case">
+          <h3 class="case-title">Case 2. Data, integration and AI roadmap in a SAP-centric manufacturing environment</h3>
+          <table class="case-meta" aria-label="Case 2 summary">
+            <tbody>
+              <tr><th>Context</th><td>Gebauer &amp; Griller - international manufacturing company with SAP-centric landscape, manufacturing, logistics and inventory processes.</td></tr>
+              <tr><th>Role</th><td>Enterprise Solutions Architect | Sep 2022 - Mar 2025</td></tr>
+              <tr><th>Summary</th><td>Connected business priorities with architecture governance, data platform direction, MDM strategy and realistic AI use cases.</td></tr>
+              <tr><th>Key results</th><td>100+ interfaces mapped; SAP BTP and Azure roadmap delivered; 80+ data entities in data ownership roadmap; 30% knowledge retrieval/classification uplift.</td></tr>
+            </tbody>
+          </table>
+          <table class="three-col" aria-label="Case 2 challenge actions impact">
+            <thead><tr><th>Challenge</th><th>My actions</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Challenge"><ul><li>Business needed better integration transparency, data availability and architecture governance.</li><li>AI opportunities needed business-value and readiness-based prioritization.</li></ul></td>
+                <td data-label="My actions"><ul><li>Developed Enterprise Architecture strategy and governance framework.</li><li>Designed Azure Data Analytics Platform using ADF, Databricks and Data Lake concepts.</li><li>Defined AI assessment, use-case evaluation, roadmap and MDM/data ownership direction.</li></ul></td>
+                <td data-label="Impact"><ul><li>Improved alignment between business priorities, data initiatives and architecture decisions.</li><li>Created pragmatic AI roadmap and strengthened traceability between strategy, solution design and delivery.</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="case">
+          <h3 class="case-title">Case 3. Metadata-driven Azure data platform architecture for governed analytics delivery</h3>
+          <table class="case-meta" aria-label="Case 3 summary">
+            <tbody>
+              <tr><th>Context</th><td>Prinzhorn Group - international industrial group with SAP-centric landscape and supply-chain / analytics use cases.</td></tr>
+              <tr><th>Role</th><td>Solutions Architect | Jun 2021 - Sep 2022</td></tr>
+              <tr><th>Summary</th><td>Designed reusable data ingestion and Data Lake architecture to improve scalability, governance and analytics delivery.</td></tr>
+              <tr><th>Key results</th><td>Azure Data Factory, Databricks and Data Lake concepts; reusable metadata-driven ingestion patterns; governed analytics foundation.</td></tr>
+            </tbody>
+          </table>
+          <table class="three-col" aria-label="Case 3 challenge actions impact">
+            <thead><tr><th>Challenge</th><th>My actions</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Challenge"><ul><li>Analytics delivery needed better data availability, reusable patterns and stronger governance.</li><li>One-off ingestion approaches created scalability and onboarding constraints.</li></ul></td>
+                <td data-label="My actions"><ul><li>Designed metadata-driven ingestion architecture and Data Lake structure.</li><li>Defined data zones, ingestion patterns, transformation logic and data ownership concepts.</li><li>Aligned business stakeholders, delivery teams and technology partners.</li></ul></td>
+                <td data-label="Impact"><ul><li>Created scalable foundation for analytics expansion and faster data source onboarding.</li><li>Strengthened data governance and cloud architecture decision-making for reporting and supply-chain analytics.</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="case">
+          <h3 class="case-title">Case 4. Architecture governance and design assurance in regulated banking</h3>
+          <table class="case-meta" aria-label="Case 4 summary">
+            <tbody>
+              <tr><th>Context</th><td>Agile IT / Bank Leumi and other regulated clients - banking, insurance, healthcare and government environments.</td></tr>
+              <tr><th>Role</th><td>Head of Architecture / Enterprise Architecture Consultant | 2003 - 2017</td></tr>
+              <tr><th>Summary</th><td>Led architecture governance, standards, SOA/BPM roadmaps, integration strategy and solution design alignment in regulated environments.</td></tr>
+              <tr><th>Key results</th><td>6 years Head of Architecture in regulated banking; ESB-based orchestration approach helped avoid unnecessary software purchase while supporting regulatory delivery.</td></tr>
+            </tbody>
+          </table>
+          <table class="three-col" aria-label="Case 4 challenge actions impact">
+            <thead><tr><th>Challenge</th><th>My actions</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Challenge"><ul><li>Regulated organizations needed modernization while meeting compliance, security and risk expectations.</li><li>Regulatory deadlines created pressure for expensive or short-term technology choices.</li></ul></td>
+                <td data-label="My actions"><ul><li>Led architecture practices, standards and design assurance across banking environments.</li><li>Created SOA/BPM roadmaps and led technical RFP work for ESB, BPM and digital platforms.</li><li>Challenged a planned software purchase and proposed ESB-based orchestration.</li></ul></td>
+                <td data-label="Impact"><ul><li>Supported regulatory delivery while reducing unnecessary cost and complexity.</li><li>Built a strong foundation in executive advisory, governance, integration and regulated-environment architecture.</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section aria-labelledby="leadership-pattern">
+        <h2 id="leadership-pattern" class="section-title">Architecture Leadership Pattern</h2>
+        <table class="pattern-table" aria-label="Architecture leadership pattern">
+          <thead><tr><th>Pattern</th><th>How I use it</th></tr></thead>
+          <tbody>
+            <tr><td>Start with the business problem</td><td>Clarify objective, stakeholders, decision context, constraints and success metrics before selecting technology.</td></tr>
+            <tr><td>Create landscape transparency</td><td>Map capabilities, processes, applications, ERP systems, integrations, data ownership and pain points.</td></tr>
+            <tr><td>Define target direction</td><td>Build target-state options, transition scenarios and trade-offs between speed, cost, risk and standardization.</td></tr>
+            <tr><td>Govern for decisions</td><td>Use principles, standards, review criteria, decision records and ownership models as enabling mechanisms.</td></tr>
+            <tr><td>Link to measurable value</td><td>Connect architecture work to cost avoidance, rationalization, risk reduction, scalability, data quality and delivery confidence.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="contact">Contact: Zeev Turchinsky | Vienna, Austria | <a href="mailto:zeevtur@gmail.com">zeevtur@gmail.com</a></div>
+    </div>
+    <footer class="footer">Career portfolio | No internal artefacts included</footer>
+  </main>
+</body>
+</html>
